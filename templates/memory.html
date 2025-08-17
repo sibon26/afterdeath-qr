@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Memory — {{ person.name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="memory-card">
+    <header>
+      <h1>{{ person.name }}</h1>
+      <p class="meta">{{ person.age }} • {{ person.dob }} • {{ person.place }}</p>
+    </header>
+
+    {% if person.photo_id %}
+      <img class="profile" src="{{ url_for('serve_file', file_id=person.photo_id) }}" alt="Profile photo">
+    {% endif %}
+
+    <section class="bio">
+      <h3>About</h3>
+      <p>{{ person.bio | default("No bio provided.") }}</p>
+    </section>
+
+    {% if person.image_ids %}
+      <section>
+        <h3>Photos</h3>
+        <div class="gallery">
+          {% for i in person.image_ids %}
+            <img src="{{ url_for('serve_file', file_id=i) }}" alt="photo">
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if person.video_ids %}
+      <section>
+        <h3>Videos</h3>
+        {% for v in person.video_ids %}
+          <video controls src="{{ url_for('serve_file', file_id=v) }}"></video>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    <footer>
+      <p>Shared via AfterDeath QR</p>
+    </footer>
+  </div>
+</body>
+</html>

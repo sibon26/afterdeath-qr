@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AfterDeath QR — Create Memory</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Create After-Death QR</h1>
+    <p class="subtitle">Fill the details — the site stores photos/videos and creates a QR for printing.</p>
+
+    <form action="/create" method="post" enctype="multipart/form-data">
+      <label>Name *</label>
+      <input type="text" name="name" required placeholder="Full name">
+
+      <label>Age</label>
+      <input type="text" name="age" placeholder="e.g., 78">
+
+      <label>Date of Birth</label>
+      <input type="date" name="dob">
+
+      <label>Place</label>
+      <input type="text" name="place" placeholder="City, Country">
+
+      <label>Short bio / memory</label>
+      <textarea name="bio" placeholder="A short tribute, memory or message..."></textarea>
+
+      <label>Profile Photo (jpg/png)</label>
+      <input type="file" name="photo" accept="image/*">
+
+      <label>Other Images (optional, multiple)</label>
+      <input type="file" name="images" accept="image/*" multiple>
+
+      <label>Videos (optional, multiple. Keep small for testing)</label>
+      <input type="file" name="videos" accept="video/*" multiple>
+
+      <button class="btn" type="submit">Generate QR & Save</button>
+      <p class="note">Tip: For large videos consider using cloud storage (S3) instead of GridFS.</p>
+    </form>
+  </div>
+</body>
+</html>

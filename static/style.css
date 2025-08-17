@@ -1,0 +1,55 @@
+:root{
+  --bg: #f6f9ff;
+  --card: #ffffff;
+  --accent: #6b5bff;
+  --accent2: #00b894;
+  --muted: #666;
+  --text: #222;
+}
+
+body{
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  display:flex;
+  justify-content:center;
+  padding:40px 20px;
+}
+
+.card, .memory-card{
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(18,38,63,0.06);
+  padding: 22px;
+  max-width:860px;
+  width:100%;
+}
+
+h1 { color: var(--accent); margin-bottom:6px; }
+.subtitle { color: var(--muted); margin-top:0; }
+
+label { font-weight:700; margin-top:12px; display:block; }
+input[type="text"], input[type="date"], textarea {
+  width:100%; padding:10px; border-radius:8px; border:1px solid #eef2ff; background:#fbfcff;
+  margin-top:6px;
+}
+textarea{ min-height:120px; resize:vertical; }
+
+.btn {
+  display:inline-block; background: linear-gradient(90deg, var(--accent), #4b79ff);
+  color:white; padding:10px 16px; border-radius:10px; margin-top:16px; text-decoration:none;
+  font-weight:700; border:none; cursor:pointer;
+}
+.btn.secondary { background: transparent; color:var(--accent); border:2px solid #eef0ff; margin-left:8px; padding:8px 12px; font-weight:700; }
+
+.note { color:var(--muted); margin-top:8px; font-size:0.9em; }
+
+.qr-box img { width:260px; height:260px; background:white; padding:8px; border-radius:10px; box-shadow:0 8px 28px rgba(12,20,40,0.06); }
+
+.memory-card header { text-align:center; }
+.memory-card .profile { display:block; margin:12px auto; width:180px; height:180px; object-fit:cover; border-radius:12px; }
+.gallery { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+.gallery img { width:160px; height:100px; object-fit:cover; border-radius:8px; }
+
+video { display:block; margin:12px 0; max-width:100%; border-radius:8px; }
+.meta { color:var(--muted); margin:0; }

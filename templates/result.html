@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>QR Generated</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h2>QR Created Successfully</h2>
+    <p>Memory page: <a href="{{ memory_url }}" target="_blank">{{ memory_url }}</a></p>
+
+    <div class="qr-box">
+      <img src="{{ url_for('serve_qr', qr_id=qr_id) }}" alt="QR code">
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="{{ memory_url }}" target="_blank">Open Memory Page</a>
+      <a class="btn secondary" href="/">Create Another</a>
+      <a class="btn secondary" href="{{ url_for('serve_qr', qr_id=qr_id) }}" download="qr.png">Download QR PNG</a>
+    </div>
+
+    <p class="note">To print on a gravestone: download the PNG and use a 300+ DPI image (increase box_size in app.py if needed).</p>
+  </div>
+</body>
+</html>
